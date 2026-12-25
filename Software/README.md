@@ -2,53 +2,44 @@
 
 ## 1. Overview
 
-LifePath combines web dashboards, smartphone GPS, Firebase Realtime Database and ESP8266 firmware.
+LifePath uses a web-based dashboard, Firebase Realtime Database and ESP8266 hardware controllers to support emergency traffic prioritisation.
 
-## 2. Driver Dashboard
+## 2. Software Components
 
-URL: https://swift-signal-grid.lovable.app/driver/dashboard
+### Driver Dashboard
+- Displays the driver's interface.
+- Uses the smartphone's GPS to obtain ambulance location.
+- Provides access to emergency trip information.
 
-The driver dashboard is intended to provide the ambulance driver with access to the emergency operation system and smartphone location functionality.
+### Admin Dashboard
+- Monitors ambulances, traffic signals and hospitals.
+- Manages registered ambulances, drivers, signals and hospitals.
+- Displays trip history and analytics.
+- Provides traffic prioritisation settings.
 
-## 3. Administrator Dashboard
+### Firebase Realtime Database
+- Acts as the communication layer between the dashboard and hardware.
+- Stores the distance value read by the ESP8266.
 
-URL: https://swift-signal-grid.lovable.app/admin/dashboard
+### ESP8266 Firmware
+- Connects to Wi-Fi.
+- Reads distance data from Firebase.
+- Controls the relay module and indicator LEDs.
+- Displays information on the OLED screen.
 
-The administrator dashboard provides:
+## 3. Communication Flow
 
-- Ambulance monitoring and management.
-- Driver management.
-- Traffic signal registration and management.
-- Hospital registration and management.
-- Live operations map.
-- Trip history.
-- Operational analytics.
-- System configuration.
+1. The driver's smartphone obtains GPS coordinates.
+2. The dashboard processes ambulance location information.
+3. Relevant distance information is made available through Firebase.
+4. The ESP8266 reads the distance value.
+5. The controller applies the programmed signal-priority behaviour.
 
-## 4. Firebase Communication
+## 4. Dashboard Links
 
-Firebase Realtime Database is used as the cloud communication layer.
+- [Driver Dashboard](https://swift-signal-grid.lovable.app/driver/dashboard)
+- [Admin Dashboard](https://swift-signal-grid.lovable.app/admin/dashboard)
 
-The current ESP8266 firmware reads:
+## 5. Development Note
 
-`/KGA1SIGNAL/DISTANCE`
-
-The value is checked every two seconds.
-
-## 5. Hardware Communication
-
-The ESP8266 processes the distance value and controls four relay channels.
-
-It also updates an OLED display with distance, operating mode and connection status.
-
-## 6. Analytics
-
-The administrator dashboard includes trip statistics, response-time information, priority activation statistics, signal activity and recent events.
-
-## 7. Security
-
-Credentials, database secrets, private API keys and Wi-Fi passwords must never be committed to a public repository.
-
-## 8. Implementation Status
-
-Features described here are based on the intended project design and supplied project information. Individual integrations should be tested and verified before being described as fully operational.
+The complete dashboard-to-Firebase integration and distance calculation require testing and verification. This project is an educational prototype, not a certified public-road traffic control system.
