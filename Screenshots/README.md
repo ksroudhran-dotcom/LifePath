@@ -1,5 +1,9 @@
 # LifePath – Project Screenshots
 
-This folder contains screenshots of the LifePath driver dashboard, admin dashboard and project interface.
+## 1. Driver Dashboard
 
-Screenshots will be added as the project develops.
+![LifePath Driver Dashboard](driver-dashboard-screenshots.zip)
+
+## 2. Admin Dashboard
+
+![LifePath Admin Dashboard](Admin-dashboard-screenshots.zip)
