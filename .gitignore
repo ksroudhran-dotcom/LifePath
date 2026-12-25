@@ -66,3 +66,16 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+# ESP8266 and Arduino build files
+.pio/
+*.elf
+*.hex
+*.bin
+
+# Local credentials
+secrets.h
+credentials.h
+
+# System files
+.DS_Store
+Thumbs.db
