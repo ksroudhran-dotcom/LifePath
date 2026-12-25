@@ -1,47 +1,56 @@
 # LifePath – Hardware Documentation
 
-## 1. Main Controller
-- ESP8266 NodeMCU
+## 1. Main Components
 
-## 2. Components
-- One 4-channel relay module
-- One red LED
-- One yellow LED
-- One green LED
-- One blue LED
-- One OLED display (I2C, address 0x3C)
-
-## 3. Relay Control Pin Mapping
-
-| ESP8266 Pin | GPIO | Relay Input | Indicator |
-|---|---:|---|---|
-| D1 | GPIO5 | IN1 | Green |
-| D2 | GPIO4 | IN2 | Yellow |
-| D3 | GPIO0 | IN3 | Red |
-| D4 | GPIO2 | IN4 | Blue |
-
-## 4. OLED Connections
-
-| OLED Pin | ESP8266 Pin |
+| Component | Purpose |
 |---|---|
-| SDA | D6 (GPIO12) |
-| SCL | D5 (GPIO14) |
-| I2C Address | 0x3C |
+| ESP8266 NodeMCU | Main hardware controller |
+| 4-Channel Relay Module | Controls four output channels |
+| OLED I2C Display | Displays distance and system status |
+| Red LED | Signal indicator |
+| Yellow LED | Signal indicator |
+| Green LED | Signal indicator |
+| Blue LED | Emergency priority indicator |
 
-## 5. Hardware Behaviour
+## 2. ESP8266 Pin Connections
 
-The ESP8266 reads the distance value from Firebase and controls the relay outputs according to the programmed distance conditions.
+| ESP8266 Pin | GPIO | Connected Component |
+|---|---:|---|
+| D1 | GPIO5 | Relay IN1 – Green |
+| D2 | GPIO4 | Relay IN2 – Yellow |
+| D3 | GPIO0 | Relay IN3 – Red |
+| D4 | GPIO2 | Relay IN4 – Blue |
+| D6 | GPIO12 | OLED SDA |
+| D5 | GPIO14 | OLED SCL |
 
-- Distance ≤ 500: Green and blue indicators ON.
-- Distance between 500 and 1000: Normal signal cycle with blue blinking.
-- Distance ≥ 1000: Normal signal cycle with blue OFF.
+## 3. OLED Configuration
 
-## 6. Important Wiring Note
+- Communication: I2C
+- I2C Address: 0x3C
+- SDA: D6
+- SCL: D5
 
-The ESP8266 pin mapping above describes the relay control inputs, not direct LED connections.
+## 4. Distance-Based Behaviour
 
-The relay contact connections (COM, NO and NC), power arrangement, and trigger polarity must be verified using the actual relay module documentation before wiring.
+| Distance | Programmed Behaviour |
+|---|---|
+| 500 m or less | Green and blue indicators ON |
+| Above 500 m and below 1000 m | Normal signal cycle with blue blinking |
+| 1000 m or more | Normal signal cycle with blue OFF |
 
-## 7. Safety
+## 5. Normal Signal Timing
 
-This is an educational prototype. It must not be connected to or used to control real public-road traffic signals.
+| Signal | Duration |
+|---|---:|
+| Green | 30 seconds |
+| Yellow | 5 seconds |
+| Red | 20 seconds |
+| Yellow | 5 seconds |
+
+## 6. Important Hardware Notes
+
+- Verify relay trigger polarity before operation.
+- Verify the relay module's voltage requirements.
+- Use suitable current-limiting resistors for LEDs.
+- ESP8266 boot behaviour can be affected by external circuits connected to GPIO0 and GPIO2.
+- This is an educational prototype and is not certified for public-road traffic control.
