@@ -183,3 +183,19 @@ The project aims to explore how connected hardware and software can support emer
 ## 12. Prototype and Safety Notice
 
 LifePath is an educational prototype. It is not a certified traffic management system and must not be used to control public-road traffic. Real-world deployment would require appropriate engineering validation, road-authority approval, fail-safe mechanisms, cybersecurity testing, and independent safety assessment.
+
+## 13. Project Documentation
+
+| Section | Description |
+|---|---|
+| [Hardware](Hardware/README.md) | Hardware components and connections |
+| [Software](Software/README.md) | Software architecture and communication |
+| [Diagrams](Diagrams/README.md) | Technical diagrams |
+| [Screenshots](Screenshots/README.md) | Dashboard screenshots |
+| [Firmware](Code/LifePath.ino) | ESP8266 controller firmware |
+
+## 14. Project Status
+
+**Under Development**
+
+LifePath is an educational prototype. Complete hardware integration, Firebase communication and system testing are still subject to verification.
